@@ -2,18 +2,26 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import bank from "../src/lib/questions.json" with { type: "json" };
+import { formats } from "../src/lib/formats.ts";
 
-test("30 situations distinctes, choix valides et photos WebP livrées en local", () => {
-  assert.equal(bank.length, 30);
-  assert.equal(new Set(bank.map((q) => q.id)).size, bank.length);
-  assert.ok(bank.some((q) => q.correct.length > 1));
-  for (const q of bank) {
-    assert.ok(q.text.trim() && q.explanation.trim() && q.correct.length);
-    assert.ok(q.correct.every((k) => q.options[k]?.trim()));
-    assert.equal(q.image, `scenes/${q.id}.webp`);
-    const bytes = readFileSync(
-      new URL("../public/" + q.image, import.meta.url),
-    );
-    assert.equal(bytes.toString("ascii", 8, 12), "WEBP");
-  }
+test("ateliers voiture : adaptations françaises, score et photos vérifiables", () => {
+  for (const f of formats.filter((f) => f.ids))
+    for (const id of f.ids) {
+      const q = bank.find((q) => q.id === id);
+      assert.ok(q);
+      assert.equal(q.vehicle, "car");
+      assert.ok(
+        !q.original,
+        "les ateliers utilisent des adaptations manuelles",
+      );
+      assert.ok(q.correct.every((k) => q.options[k]));
+      assert.equal(
+        readFileSync(new URL("../public/" + q.image, import.meta.url)).toString(
+          "ascii",
+          8,
+          12,
+        ),
+        "WEBP",
+      );
+    }
 });

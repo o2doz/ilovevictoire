@@ -1,7 +1,13 @@
 <script lang="ts">
   import { ArrowRight, Archive, Flag } from "@lucide/svelte";
-  import { type Book, type Trip, type Question, score } from "./revision";
-  import { titleFor, dateOf, formats } from "./formats";
+  import {
+    type Book,
+    type Trip,
+    type Question,
+    score,
+    gradedCount,
+  } from "./revision";
+  import { titleFor, dateOf, formats, type Mode } from "./formats";
   let {
     book,
     bank,
@@ -11,7 +17,7 @@
   }: {
     book: Book;
     bank: Question[];
-    open: (n: number) => void;
+    open: (n: Mode) => void;
     review: (t: Trip) => void;
     home: () => void;
   } = $props();
@@ -26,9 +32,9 @@
 {#if !Object.keys(book.active).length}<p class="empty">
     Aucune balade en cours. La prochaine t’attend dans le carnet.
   </p>{/if}
-{#each formats as f}{@const t = book.active[f.n]}{#if t}<button
+{#each formats as f}{@const t = book.active[f.key]}{#if t}<button
       class="logrow"
-      onclick={() => open(f.n)}
+      onclick={() => open(f.key)}
     >
       <span>
         <b>{f.title}</b><small>
@@ -39,9 +45,11 @@
 <h2 class="spaced">Balades terminées</h2>
 {#each book.history as t}<button class="logrow" onclick={() => review(t)}>
     <span>
-      <b>{titleFor(t.ids.length)}</b><small>{dateOf(t.finished!)}</small>
+      <b>{titleFor(t.mode ?? t.ids.length)}</b><small>
+        {dateOf(t.finished!)}
+      </small>
     </span><span class="action">
-      {score(t, bank)} / {t.ids.length}
+      {score(t, bank)} / {gradedCount(t, bank)}
       <ArrowRight size={16} />
     </span>
   </button>

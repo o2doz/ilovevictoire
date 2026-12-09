@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { tick } from "svelte";
+  import { tick, onMount } from "svelte";
+  import type { Mode } from "./lib/formats";
   import {
     BookHeart,
     History as HistoryIcon,
@@ -8,7 +9,7 @@
     SteeringWheel,
     Flower2,
   } from "@lucide/svelte";
-  import data from "./lib/questions.json";
+  import bankUrl from "./lib/questions.json?url";
   import {
     empty,
     restore,
@@ -16,6 +17,7 @@
     choose,
     confirm,
     advance,
+    type Pool,
     type Book,
     type Trip,
     type Question,
@@ -24,22 +26,39 @@
   import Quiz from "./lib/Quiz.svelte";
   import History from "./lib/History.svelte";
   import Result from "./lib/Result.svelte";
-  const bank: Question[] = data as Question[];
+  let bank = $state.raw<Question[]>([]),
+    loadError = $state(false);
+  async function loadBank() {
+    loadError = false;
+    try {
+      const response = await fetch(bankUrl);
+      if (!response.ok) throw new Error("catalogue");
+      const rows: Question[] = await response.json();
+      if (!Array.isArray(rows) || !rows.length) throw new Error("catalogue");
+      try {
+        book = restore(localStorage.getItem(key), rows);
+      } catch {
+        warning = true;
+      }
+      bank = rows;
+    } catch {
+      loadError = true;
+    }
+  }
+  onMount(() => {
+    void loadBank();
+  });
   const key = "club-victoire:carnet:v1";
   let book = $state<Book>(empty()),
     warning = $state(false);
-  try {
-    book = restore(localStorage.getItem(key), bank);
-  } catch {
-    warning = true;
-  }
   type View = "home" | "quiz" | "history" | "result";
   let view = $state<View>("home"),
-    size = $state(5),
+    size = $state<Mode>(5),
     result = $state<Trip>();
   let trip = $derived(book.active[size]),
     question = $derived(bank.find((q) => q.id === trip?.ids[trip.index]));
   let credits: HTMLDialogElement;
+  let pool = $state<Pool>("all");
   function save(next: Book) {
     book = next;
     try {
@@ -57,9 +76,9 @@
       .querySelector<HTMLElement>("main h1")
       ?.focus({ preventScroll: true });
   }
-  function open(n: number) {
+  function open(n: Mode) {
     size = n;
-    save(start(book, n, bank));
+    save(start(book, n, bank, pool));
     go("quiz");
   }
   function review(t: Trip) {
@@ -114,7 +133,15 @@
       Le stockage de ton navigateur est indisponible. Tu peux réviser, mais ta
       progression risque de ne pas être conservée.
     </p>{/if}
-  {#if view === "home"}<Home {book} {open} />
+  {#if !bank.length}<section class="panel result" role="status">
+      {#if loadError}<p>
+          Le catalogue n’a pas pu être chargé. Ton carnet n’a pas été modifié.
+        </p>
+        <button class="primary" onclick={loadBank}>Réessayer</button>{:else}<p>
+          Ouverture de ton carnet…
+        </p>{/if}
+    </section>
+  {:else if view === "home"}<Home {book} {open} total={bank.length} bind:pool />
   {:else if view === "quiz" && trip && question}<Quiz
       t={trip}
       q={question}
@@ -147,16 +174,18 @@
     <span class="eyebrow"><Flower2 size={16} /> LE CARNET</span>
     <h2>Sources & crédits</h2>
     <p>
-      30 scènes de <a
-        href="https://huggingface.co/datasets/EPFL-DrivingVQA/DrivingVQA"
-      >
+      {bank.length.toLocaleString("fr-FR")} situations des jeux train et test de
+      <a href="https://huggingface.co/datasets/EPFL-DrivingVQA/DrivingVQA">
         DrivingVQA
       </a>, par Charles Corbière, Simon Roburin, Syrielle Montariol, Antoine
       Bosselut et Alexandre Alahi (EPFL, 2025).
     </p>
     <p>
-      Questions et explications adaptées en français, photos redimensionnées en
-      WebP. La fiche du jeu indique MIT et ses métadonnées indiquent <a
+      Parcours thématiques adaptés en français ; dans le reste de la banque, la
+      traduction est automatique et le texte anglais est consultable. Les
+      réponses exactes proviennent du jeu original, y compris pour les scènes
+      moto et les questions doubles. Photos redimensionnées en WebP. La fiche du
+      jeu indique MIT et ses métadonnées indiquent <a
         href="https://creativecommons.org/licenses/by/4.0/"
       >
         CC BY 4.0

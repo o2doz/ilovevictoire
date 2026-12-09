@@ -1,0 +1,17 @@
+{
+  "yes": "Oui", "no": "Non", "true": "Vrai", "false": "Faux",
+  "i stop": "Je m’arrête", "i pass": "Je passe", "i slow down": "Je ralentis",
+  "i accelerate": "J’accélère", "i brake": "Je freine", "i overtake": "Je dépasse",
+  "i honk": "Je klaxonne", "i honk the horn": "Je klaxonne", "i honk my horn": "Je klaxonne",
+  "i make a light signal": "Je fais un appel de phares", "i maintain my speed": "Je maintiens ma vitesse",
+  "i give way": "Je cède le passage", "i yield": "Je cède le passage", "i yield the right of way": "Je cède le passage",
+  "a priority to the right": "Une priorité à droite", "a turn": "Un virage", "a place name": "Un lieu-dit",
+  "departmental": "Départementale", "national": "Nationale", "free": "Gratuit", "paid": "Payant",
+  "a level crossing": "Un passage à niveau", "a pedestrian crossing": "Un passage piéton", "a highway": "Une autoroute",
+  "i am overtaking": "Je suis en train de dépasser", "i continue the overtaking": "Je poursuis mon dépassement",
+  "i am driving on": "Je circule sur…", "i can drive at": "Je peux rouler à…", "park": "Stationner",
+  "this sign indicates": "Ce panneau indique…", "the signage indicates": "La signalisation indique…",
+  "the speed limit is": "La vitesse maximale autorisée est de…", "these markers indicate": "Ces balises indiquent…",
+  "who has the right of way": "Qui a la priorité ?", "can i overtake": "Puis-je dépasser ?",
+  "in this situation": "Dans cette situation…", "i can": "Je peux…"
+}

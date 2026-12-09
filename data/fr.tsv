@@ -29,3 +29,11 @@ id	question	options	explication
 403	Que m’indique la signalisation ici ?	J’approche d’un péage|J’entre sur une autoroute|J’approche d’un passage à niveau|Je circule sur une chaussée à sens unique	Le panneau annonce l’entrée sur autoroute. La ligne continue en bordure gauche délimite ici une chaussée à sens unique.
 526	Puis-je quitter ma place de stationnement maintenant ?	Oui|Non	Un véhicule circule déjà sur la chaussée. Je le laisse passer avant de sortir de ma place.
 566	Ce poids lourd roule lentement. Puis-je le dépasser ici ?	Oui|Non	La ligne continue m’interdit de me déporter de l’autre côté pour dépasser ce poids lourd.
+303	À l’approche de cette intersection, dois-je préparer mon pied au freinage ?	Oui|Non	Le conducteur à droite ne regarde pas dans ma direction. J’anticipe son éventuel engagement pour pouvoir m’arrêter.
+320	Le feu ne fonctionne pas et un piéton traverse. Que faire ?	Je passe|Je m’arrête	Le piéton traverse déjà la chaussée. Même si le feu est éteint, je dois le laisser passer.
+341	Pourrai-je me restaurer sur la prochaine aire d’autoroute ?	Oui|Non	Les pictogrammes annoncent une aire à 20 kilomètres où je pourrai me restaurer et faire le plein.
+227	Pourquoi dois-je ralentir à l’approche de ces travaux ?	Uniquement parce que la chaussée rétrécit|Parce que les camions masquent une partie de la scène	Les engins de chantier cachent ce qui se passe derrière eux. Un ouvrier ou un piéton peut surgir : je ralentis et reste attentif.
+73	Pour tourner à droite, dois-je rester dans ma voie ?	Oui|Non	Les flèches peintes sur la chaussée indiquent que cette voie convient pour tourner à droite.
+144	Mon passager me conseille finalement d’aller tout droit. Puis-je suivre son conseil ?	Oui|Non	Je suis déjà dans la voie réservée au changement de direction à gauche. Je tourne à gauche plutôt que de me rabattre au dernier moment.
+477	Pendant ce dépassement, suis-je bien placé ?	Oui|Non	Je dépasse un autre véhicule : mon utilisation de la voie de gauche est justifiée le temps de la manœuvre.
+398	À l’entrée de ce giratoire, ma position convient pour…	Prendre la première sortie|Prendre la dernière sortie	Pour emprunter la première sortie, je devrais être dans la voie de droite. Ma position à gauche convient ici pour rejoindre la dernière sortie.

@@ -931,6 +931,59 @@ dialog::backdrop {
     font-size: 0.9rem;
   }
 }
+.sectionnote {
+  margin: -5px 0 16px;
+  max-width: 65ch;
+  font-size: 0.94rem;
+}
+.pool-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 18px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pool-filter select {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px;
+  color: var(--wine);
+  background: #fffaf6;
+}
+.promptpart {
+  font-size: 1.04rem;
+  line-height: 1.35;
+  margin: 8px 0 0;
+}
+.original {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.original summary {
+  cursor: pointer;
+  color: var(--wine);
+}
+.original div {
+  padding: 10px 12px;
+  border-left: 2px solid var(--line);
+}
+.original ul {
+  margin: 0.25em 0;
+}
+@media (min-width: 951px) {
+  .cards.four {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 651px) and (max-width: 950px) {
+  .cards.four {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

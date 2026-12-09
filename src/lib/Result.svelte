@@ -1,7 +1,16 @@
 <script lang="ts">
   import { Heart, ArrowLeft, Check, RotateCcw } from "@lucide/svelte";
-  import { exact, score, type Question, type Trip } from "./revision";
+  import {
+    exact,
+    score,
+    gradedCount,
+    type Question,
+    type Trip,
+  } from "./revision";
   import { titleFor, dateOf } from "./formats";
+  function choice(q: Question, k: string) {
+    return `${q.parts ? q.parts[k === "A" || k === "B" ? 0 : 1] + " — " : ""}${k}. ${q.options[k]}`;
+  }
   let {
     t,
     bank,
@@ -17,8 +26,10 @@
 <div class="result panel">
   <span class="eyebrow"><Heart size={15} /> BALADE TERMINÉE</span>
   <h1 tabindex="-1">Bravo, Victoire !</h1>
-  <div class="bigscore">{score(t, bank)} <small>/ {t.ids.length}</small></div>
-  <p>{titleFor(t.ids.length)} · {dateOf(t.finished!)}</p>
+  <div class="bigscore">
+    {score(t, bank)} <small>/ {gradedCount(t, bank)}</small>
+  </div>
+  <p>{titleFor(t.mode ?? t.ids.length)} · {dateOf(t.finished!)}</p>
   <p>Chaque trajet te fait avancer, même quand il y a des détours.</p>
   <button class="primary" onclick={again}>
     <RotateCcw size={15} /> Choisir une autre balade
@@ -31,7 +42,9 @@
     <summary>
       <span class="review-icon">
         {#if ok}<Check size={16} />{:else}<Heart size={16} />{/if}
-      </span><b>{i + 1}. {q.text}</b><small>{ok ? "Juste" : "À revoir"}</small>
+      </span><b>{i + 1}. {q.text}</b><small>
+        {q.ungraded ? "Hors score" : ok ? "Juste" : "À revoir"}
+      </small>
     </summary>
     <div class="reviewbody">
       <img
@@ -42,13 +55,27 @@
       <div>
         <p>
           <b>Ton choix :</b>
-          {t.answers[i].map((k) => q.options[k]).join(" · ")}
+          {t.answers[i].map((k) => choice(q, k)).join(" · ")}
         </p>
         <p>
-          <b>Bonne réponse :</b>
-          {q.correct.map((k) => q.options[k]).join(" · ")}
+          <b>
+            {q.ungraded
+              ? "Clé source incohérente (hors score) :"
+              : "Bonne réponse :"}
+          </b>
+          {q.correct.map((k) => choice(q, k)).join(" · ")}
         </p>
         <p>{q.explanation}</p>
+        {#if q.original}<details>
+            <summary>Traduction automatique · voir l’original</summary>
+            <p lang="en">{q.original.parts.join(" / ")}</p>
+            <p lang="en">
+              {Object.entries(q.original.options)
+                .map(([k, v]) => `${k}. ${v || k}`)
+                .join(" · ")}
+            </p>
+            <p lang="en">{q.original.explanation}</p>
+          </details>{/if}
       </div>
     </div>
   </details>{/each}

@@ -6,14 +6,27 @@ La [fiche](https://huggingface.co/datasets/EPFL-DrivingVQA/DrivingVQA/blob/02ce8
 
 ## Changements et traçabilité
 
-Sélection de 30 scènes automobiles du split `test`. L’identifiant affiché dans l’interface est la clé de la ligne dans `test.json`. Les clés de réponses exactes proviennent de `true_answers`. Les libellés, propositions et explications ont été traduits ou reformulés en français à partir de la version anglaise (`data/fr.tsv`). Les photos originales référencées par `img_filename` sont redimensionnées sans recadrage et converties en WebP. Les trois formats puisent dans cette même sélection, sans répétition dans une série.
+**3 931 situations** : 3 142 entrées de `train.json` et 789 de `test.json`, soit 3 778 situations auto et 153 moto. La clé numérique source identifie chaque situation ; il n’y a pas de collision entre splits. `true_answers` est conservé tel quel. Les six situations dont un volet binaire (oui/non ou vrai/faux) contient deux ou zéro réponses exactes restent consultables, mais ne sont pas notées. Cette vérification ne remplace pas une validation pédagogique de la banque. Pour les 1 107 doubles questions, le premier volet porte sur A/B, le second sur C/D : l’ensemble des choix est corrigé en une fois. Lorsque le libellé source est blanc, une consigne neutre est affichée ; les choix visuels sans texte renvoient à leur lettre sur la photo. Les champs d’annotation destinés à la recherche (boîtes, etc.) ne sont pas nécessaires au quiz.
 
-Pour reconstruire les fichiers inclus (Python ≥ 3.10 et Pillow) :
+Les 38 adaptations de `data/fr.tsv` comprennent toutes les questions des ateliers fixes. Pour le reste, traduction locale EN→FR (OPUS-MT et `data/glossary.json`), **non validée individuellement**. Le texte anglais reste visible dans la question et la correction. Les images référencées par `img_filename` sont redimensionnées sans recadrage et converties en WebP. Aucune requête à Hugging Face ni à un traducteur depuis le navigateur.
+
+## Reconstruire les données (facultatif)
+
+Le dépôt contient déjà le catalogue et les photos prêts à servir. Pour repartir des sources : Python 3.13, Pillow, `ctranslate2==4.9.2` et `sentencepiece==0.2.3`. Le modèle dérive de [Helsinki-NLP/opus-mt-en-fr](https://huggingface.co/Helsinki-NLP/opus-mt-en-fr), converti en [CTranslate2 int8](https://huggingface.co/craftwise/ct2-opus-mt-en-fr-int8/tree/1bd14ddf7b73d0d5ef2dbe4982e2cfdadec9c0f2). Il n’est pas livré avec le site.
 
 ```sh
-python scripts/import_data.py /tmp/drivingvqa
+cache=/tmp/drivingvqa
+rev=02ce870cfe037b93cc034034cd747a7eecdd455c
+python scripts/import_data.py "$cache" --images-only
+mkdir -p "$cache/model"
+for f in config.json model.bin shared_vocabulary.json source.spm target.spm; do
+  curl -fL "https://huggingface.co/craftwise/ct2-opus-mt-en-fr-int8/resolve/1bd14ddf7b73d0d5ef2dbe4982e2cfdadec9c0f2/$f" -o "$cache/model/$f"
+done
+python scripts/translate.py "$cache/$rev" "$cache/model" "$cache/fr.jsonl"
+python scripts/import_data.py "$cache" --translations "$cache/fr.jsonl"
+npm test
 ```
 
-La première exécution télécharge `test.json` et `images.zip` (~826 Mo) à la révision épinglée. Le cache reste hors du dépôt. Seuls les 30 WebP et le petit catalogue français sont servis aux visiteurs. Aucune requête à Hugging Face n’est effectuée depuis le navigateur.
+Le premier import télécharge les deux splits et `images.zip` (~826 Mo). Les WebP existants sont réutilisés ; pour les réencoder, repartir d’un dossier `public/scenes` vide. Seul le catalogue textuel est chargé à l’ouverture ; les photos sont demandées au fil du parcours.
 
 Illustration de carte postale originale du projet. Icônes Lucide (ISC) et polices locales DM Sans et Fraunces (SIL OFL), distribuées via les dépendances npm.

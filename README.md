@@ -1,6 +1,6 @@
 # Club Victoire
 
-[Carnet de révision du code de la route](https://o2doz.github.io/ilovevictoire/), réalisé en Svelte, TypeScript et Vite. Trois formats (5, 10 ou 20 questions) tirés de 30 situations illustrées de DrivingVQA, avec correction des réponses multiples et bilan détaillé. Voir [DATA.md](DATA.md) pour les sources et la reconstruction des données.
+[Carnet de révision du code de la route](https://o2doz.github.io/ilovevictoire/), réalisé en Svelte, TypeScript et Vite. Séries aléatoires de 5, 10, 20 ou 40 situations tirées des 3 931 entrées de DrivingVQA (auto, moto ou les deux), en priorité parmi les situations encore inédites. Six ateliers auto à séquence fixe permettent aussi de travailler un thème. Réponses multiples, doubles questions, compteur de couverture et bilan détaillé. Les traductions automatiques sont signalées ; l’original anglais reste consultable. Voir [DATA.md](DATA.md) pour les sources et la reconstruction des données.
 
 ## Développer
 
@@ -17,7 +17,7 @@ Pour tester le build de production : `npm run build && npm run preview`. La base
 
 ## Sauvegarde
 
-Une série en cours par format. Chaque choix et validation est enregistré dans `localStorage` sous `club-victoire:carnet:v1`, ainsi que les séries terminées, leurs dates et leurs réponses. Retourner au carnet ne perd pas la progression. Pas de compte, de serveur de données ni de synchronisation entre appareils. Effacer les données du site efface aussi le carnet. Si le stockage est bloqué ou plein, la session continue en mémoire avec un avertissement.
+Une série en cours par format aléatoire et par atelier. Changer de filtre ne change pas les questions d’une série déjà commencée. Les carnets de la première version à 30 questions restent lisibles. Chaque choix et validation est enregistré dans `localStorage` sous `club-victoire:carnet:v1`, ainsi que les séries terminées, leurs dates et leurs réponses. Retourner au carnet ne perd pas la progression. Pas de compte, de serveur de données ni de synchronisation entre appareils. Effacer les données du site efface aussi le carnet. Si le stockage est bloqué ou plein, la session continue en mémoire avec un avertissement.
 
 ## Déploiement
 
