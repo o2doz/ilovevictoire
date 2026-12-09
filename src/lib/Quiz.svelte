@@ -54,7 +54,7 @@
           alt="Situation routière à observer pour répondre à la question"
         /><span><Maximize2 size={16} /> Agrandir</span>
       </button><small>
-        {q.vehicle === "motorcycle" ? "MOTO" : "AUTO"} · DRIVINGVQA #{q.id}
+        PERMIS B · DRIVINGVQA #{q.id}
       </small>
     </div>
     <div class="question">

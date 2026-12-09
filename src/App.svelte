@@ -17,7 +17,6 @@
     choose,
     confirm,
     advance,
-    type Pool,
     type Book,
     type Trip,
     type Question,
@@ -36,7 +35,7 @@
       const rows: Question[] = await response.json();
       if (!Array.isArray(rows) || !rows.length) throw new Error("catalogue");
       try {
-        book = restore(localStorage.getItem(key), rows);
+        book = restore(localStorage.getItem(key), rows, save);
       } catch {
         warning = true;
       }
@@ -58,7 +57,6 @@
   let trip = $derived(book.active[size]),
     question = $derived(bank.find((q) => q.id === trip?.ids[trip.index]));
   let credits: HTMLDialogElement;
-  let pool = $state<Pool>("all");
   function save(next: Book) {
     book = next;
     try {
@@ -78,7 +76,7 @@
   }
   function open(n: Mode) {
     size = n;
-    save(start(book, n, bank, pool));
+    save(start(book, n, bank));
     go("quiz");
   }
   function review(t: Trip) {
@@ -141,7 +139,7 @@
           Ouverture de ton carnet…
         </p>{/if}
     </section>
-  {:else if view === "home"}<Home {book} {open} total={bank.length} bind:pool />
+  {:else if view === "home"}<Home {book} {open} total={bank.length} />
   {:else if view === "quiz" && trip && question}<Quiz
       t={trip}
       q={question}
@@ -174,7 +172,7 @@
     <span class="eyebrow"><Flower2 size={16} /> LE CARNET</span>
     <h2>Sources & crédits</h2>
     <p>
-      {bank.length.toLocaleString("fr-FR")} situations des jeux train et test de
+      {bank.length.toLocaleString("fr-FR")} situations de conduite en voiture issues des jeux train et test de
       <a href="https://huggingface.co/datasets/EPFL-DrivingVQA/DrivingVQA">
         DrivingVQA
       </a>, par Charles Corbière, Simon Roburin, Syrielle Montariol, Antoine
@@ -183,8 +181,7 @@
     <p>
       Parcours thématiques adaptés en français ; dans le reste de la banque, la
       traduction est automatique et le texte anglais est consultable. Les
-      réponses exactes proviennent du jeu original, y compris pour les scènes
-      moto et les questions doubles. Photos redimensionnées en WebP. La fiche du
+      réponses exactes proviennent du jeu original, y compris pour les questions doubles. Photos redimensionnées en WebP. La fiche du
       jeu indique MIT et ses métadonnées indiquent <a
         href="https://creativecommons.org/licenses/by/4.0/"
       >

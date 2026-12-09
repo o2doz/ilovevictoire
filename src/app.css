@@ -936,23 +936,6 @@ dialog::backdrop {
   max-width: 65ch;
   font-size: 0.94rem;
 }
-.pool-filter {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 0 0 18px;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-.pool-filter select {
-  font: inherit;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 7px;
-  color: var(--wine);
-  background: #fffaf6;
-}
 .promptpart {
   font-size: 1.04rem;
   line-height: 1.35;

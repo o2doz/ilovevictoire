@@ -10,7 +10,7 @@ source, model, outfile = map(Path, sys.argv[1:])
 sp = spm.SentencePieceProcessor(model_file=str(model / 'source.spm'))
 target = spm.SentencePieceProcessor(model_file=str(model / 'target.spm'))
 mt = ctranslate2.Translator(str(model), device='cpu', compute_type='int8', intra_threads=4)
-rows = [r for s in ('train','test') for r in json.loads((source / (s+'.json')).read_text()).values()]
+rows = [r for s in ('train','test') for r in json.loads((source / (s+'.json')).read_text()).values() if r['exam_type']=='car']
 labels = [str(x).strip() for r in rows for x in ([r['questions']] if isinstance(r['questions'], str) else r['questions']) + list(r['possible_answers'].values())]
 sentences = [s for r in rows for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',r['explanation'].strip())]
 known = {json.loads(line)[0] for line in outfile.read_text().splitlines()} if outfile.exists() else set()

@@ -10,18 +10,16 @@
     Clock3,
     Play,
   } from "@lucide/svelte";
-  import { type Book, type Pool, poolName } from "./revision";
+  import type { Book } from "./revision";
   import { formats, type Mode } from "./formats";
   let {
     book,
     open,
     total,
-    pool = $bindable(),
   }: {
     book: Book;
     open: (n: Mode) => void;
     total: number;
-    pool: Pool;
   } = $props();
   const sections = [
     {
@@ -92,18 +90,9 @@
     </div>
     <p class="sectionnote">
       {sectionIndex === 0
-        ? "Pioche dans toute la banque DrivingVQA (auto et moto), en priorité parmi les situations inédites."
+        ? "Révise le permis B en voiture, en priorité avec des situations que tu n’as pas encore rencontrées."
         : "Six situations auto par atelier, toujours dans le même ordre. Rejoue-les pour consolider tes repères."}
     </p>
-    {#if sectionIndex === 0}<label class="pool-filter">
-        Pour mes nouveaux départs <select bind:value={pool}>
-          <option value="all">Toute la banque · auto + moto</option><option
-            value="car"
-          >
-            Permis voiture uniquement
-          </option><option value="motorcycle">Permis moto uniquement</option>
-        </select>
-      </label>{/if}
     <div class="cards" class:four={sectionIndex === 0}>
       {#each section.items as f, i}
         {@const Icon = icons[i % icons.length]}
@@ -126,7 +115,7 @@
             </b>
           </span>
           {#if trip}<span class="resume">
-              En cours · {poolName(trip.pool)} · étape {trip.index + 1}/{f.n}
+              En cours · étape {trip.index + 1}/{f.n}
             </span>{/if}
         </button>
       {/each}

@@ -27,8 +27,8 @@ for name in ('train.json','test.json','images.zip'):
         temp=dest.with_suffix('.download'); urllib.request.urlretrieve(BASE+name,temp); temp.replace(dest)
 with (ROOT/'data/fr.tsv').open(encoding='utf-8') as f:
     manual={r['id']:r for r in csv.DictReader(f, delimiter='\t')}
-rows=[(key,split,r) for split in ('train','test') for key,r in json.loads((cache/(split+'.json')).read_text()).items()]
-assert len(rows)==len({key for key,_,_ in rows})==3931
+rows=[(key,split,r) for split in ('train','test') for key,r in json.loads((cache/(split+'.json')).read_text()).items() if r['exam_type']=='car']
+assert len(rows)==len({key for key,_,_ in rows})==3778
 # Preserve published URLs for the original selection, including old browser tabs.
 legacy=set('5 15 35 37 40 42 45 59 67 72 88 93 119 138 141 145 154 192 217 246 251 295 308 337 345 351 360 403 526 566'.split())
 local=threading.local()

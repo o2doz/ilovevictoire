@@ -17,12 +17,13 @@ const bank = JSON.parse(
   readFileSync(new URL("../src/lib/questions.json", import.meta.url)),
 );
 
-test("train + test sans collisions, références WebP et 1 107 doubles questions complètes", () => {
-  assert.equal(bank.length, 3931);
-  assert.equal(new Set(bank.map((q) => q.id)).size, 3931);
-  assert.equal(bank.filter((q) => q.split === "train").length, 3142);
-  assert.equal(bank.filter((q) => q.split === "test").length, 789);
-  assert.equal(bank.filter((q) => q.parts?.length === 2).length, 1107);
+test("banque du permis B sans collisions, photos et doubles questions complètes", () => {
+  assert.ok(bank.every((q) => q.vehicle === "car"));
+  assert.equal(bank.length, 3778);
+  assert.equal(new Set(bank.map((q) => q.id)).size, 3778);
+  assert.equal(bank.filter((q) => q.split === "train").length, 3025);
+  assert.equal(bank.filter((q) => q.split === "test").length, 753);
+  assert.equal(bank.filter((q) => q.parts?.length === 2).length, 992);
   for (const q of bank) {
     assert.ok(q.text.trim() && q.explanation.trim() && q.correct.length);
     assert.ok(Object.values(q.options).every((v) => v.trim()));
@@ -43,7 +44,7 @@ test("clés et corrections identiques aux deux fichiers JSON de la révision ép
     .join("");
   assert.equal(
     createHash("sha256").update(canonical).digest("hex"),
-    "8390333d419f200ee407a1ec4ebb49dd2e956013858d583dd05561a118401d34",
+    "6e248e1ac38f8b1b02e9d80cd41dfc1c8f23bf6ca660f0adf04c1fd0671c8550",
   );
 });
 test("les clés binaires incohérentes ne pénalisent pas la révision", () => {
@@ -53,16 +54,57 @@ test("les clés binaires incohérentes ne pénalisent pas la révision", () => {
   assert.equal(gradedCount(t, bank), 1);
   assert.equal(score(t, bank), 1);
 });
-test("filtre moto et reprise indépendante du filtre du prochain départ", () => {
-  let s = start(empty(), 20, bank, "motorcycle");
-  const moto = new Set(
-    bank.filter((q) => q.vehicle === "motorcycle").map((q) => q.id),
+test("migration locale : conserver les étapes auto, leurs choix et leur score", () => {
+  const old = empty(),
+    ids = ["hors-banque", "5", "15", "35", "37"];
+  old.active[5] = {
+    mode: 5,
+    pool: "all",
+    started: 1,
+    ids,
+    index: 1,
+    answers: [["A"]],
+    draft: ["B"],
+  };
+  old.history = [
+    {
+      ...old.active[5],
+      index: 4,
+      answers: [["A"], ["B"], ["B"], ["B"], ["B"]],
+      draft: ["B"],
+      finished: 2,
+    },
+  ];
+  let stored;
+  const s = restore(
+    JSON.stringify(old),
+    bank,
+    (b) => (stored = JSON.stringify(b)),
   );
-  assert.equal(moto.size, 153);
-  assert.ok(s.active[20].ids.every((id) => moto.has(id)));
-  assert.deepEqual(start(s, 20, bank, "car"), s);
-  const cars = start(s, 10, bank, "car").active[10];
-  assert.ok(cars.ids.every((id) => !moto.has(id)));
+  const t = s.active[5];
+  assert.equal(t.ids.length, 5);
+  assert.equal(new Set(t.ids).size, 5);
+  assert.equal(t.ids[0], "5");
+  assert.equal(t.index, 0);
+  assert.deepEqual(t.draft, ["B"]);
+  assert.deepEqual(t.answers, []);
+  assert.equal(s.history[0].ids.length, 4);
+  assert.equal(score(s.history[0], bank), 4);
+  assert.ok(!stored.includes("hors-banque") && !stored.includes('"pool"'));
+  assert.deepEqual(restore(stored, bank), s);
+});
+test("une ancienne série entièrement hors banque disparaît du carnet", () => {
+  const old = empty();
+  old.active[5] = {
+    mode: 5,
+    pool: "all",
+    started: 1,
+    ids: ["a", "b", "c", "d", "e"],
+    index: 0,
+    answers: [],
+    draft: [],
+  };
+  assert.deepEqual(restore(JSON.stringify(old), bank), empty());
 });
 test("nouvelle série de 40 sans doublons, priorité aux questions encore inédites", () => {
   const s = empty();

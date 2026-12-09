@@ -1,10 +1,6 @@
 import { formats, formatFor, type Mode } from "./formats.ts";
 
-export type Pool = "all" | "car" | "motorcycle";
-export const poolName = (pool: Pool = "all") =>
-  ({ all: "Auto + moto", car: "Auto", motorcycle: "Moto" })[pool];
 export interface Entry {
-  vehicle?: Exclude<Pool, "all">;
   ungraded?: boolean;
   id: string;
   options: Record<string, string>;
@@ -15,7 +11,7 @@ export interface Question extends Entry {
   explanation: string;
   image: string;
   split: "train" | "test";
-  vehicle: "car" | "motorcycle";
+  vehicle: "car";
   parts?: string[];
   original?: {
     parts: string[];
@@ -26,7 +22,6 @@ export interface Question extends Entry {
 export interface Trip {
   /** Absent from journals saved before named routes were introduced. */
   mode?: Mode;
-  pool?: Pool;
   ids: string[];
   index: number;
   draft: string[];
@@ -54,12 +49,7 @@ export function score(t: Trip, bank: Entry[]) {
 function update(s: Book, n: Mode, t: Trip): Book {
   return { ...s, active: { ...s.active, [n]: t } };
 }
-export function start(
-  s: Book,
-  n: Mode,
-  bank: Entry[],
-  pool: Pool = "all",
-): Book {
+export function start(s: Book, n: Mode, bank: Entry[]): Book {
   const format = formatFor(n);
   if (!format || s.active[n] || bank.length < format.n) return s;
   let ids: string[];
@@ -71,10 +61,7 @@ export function start(
     const seen = new Set(
       [...s.history, ...Object.values(s.active)].flatMap((t) => t?.ids ?? []),
     );
-    const shuffled = bank
-      .filter((q) => pool === "all" || q.vehicle === pool)
-      .map((q) => q.id);
-    if (shuffled.length < format.n) return s;
+    const shuffled = bank.map((q) => q.id);
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -86,7 +73,6 @@ export function start(
   }
   return update(s, n, {
     mode: n,
-    pool: format.ids ? "car" : pool,
     ids,
     index: 0,
     draft: [],
@@ -130,7 +116,14 @@ function valid(t: Trip, bank: Entry[], done: boolean) {
     !t ||
     !format ||
     !Array.isArray(t.ids) ||
-    format.n !== t.ids.length ||
+    !(
+      format.n === t.ids.length ||
+      (done &&
+        !format.ids &&
+        t.mode !== undefined &&
+        t.ids.length > 0 &&
+        t.ids.length < format.n)
+    ) ||
     (format.ids && !format.ids.every((id, i) => t.ids[i] === id)) ||
     new Set(t.ids).size !== t.ids.length ||
     !Number.isSafeInteger(t.started)
@@ -161,21 +154,65 @@ function valid(t: Trip, bank: Entry[], done: boolean) {
     ? Number.isSafeInteger(t.finished) && t.answers.length === qs.length
     : t.finished === undefined;
 }
-export function restore(raw: string | null, bank: Entry[]): Book {
+export function restore(
+  raw: string | null,
+  bank: Entry[],
+  onMigration?: (book: Book) => void,
+): Book {
   const result = empty();
   if (!raw) return result;
+  let migrated = false;
+  const available = new Set(bank.map((q) => q.id));
+  function upgrade(old: (Trip & { pool?: string }) | undefined, done: boolean) {
+    if (!old || !Object.hasOwn(old, "pool")) return old;
+    migrated = true;
+    const { pool: _legacy, ...t } = old;
+    if (!Array.isArray(t.ids) || !Array.isArray(t.answers)) return;
+    const ids = t.ids.filter((id) => available.has(id));
+    if (ids.length === t.ids.length) return t;
+    if (!ids.length || typeof t.mode !== "number" || t.ids.length !== t.mode)
+      return;
+    const answers = t.answers.filter((_, i) => available.has(t.ids[i]));
+    if (done)
+      return {
+        ...t,
+        ids,
+        answers,
+        index: ids.length - 1,
+        draft: answers.at(-1) ?? [],
+      };
+    const index = t.ids
+      .slice(0, t.index)
+      .filter((id) => available.has(id)).length;
+    const draft = available.has(t.ids[t.index]) ? t.draft : [];
+    const replacements = bank
+      .filter((q) => !ids.includes(q.id))
+      .slice(0, t.mode - ids.length);
+    return {
+      ...t,
+      ids: [...ids, ...replacements.map((q) => q.id)],
+      answers,
+      index,
+      draft,
+    };
+  }
   try {
     const parsed = JSON.parse(raw);
     if (parsed?.version !== 1) return result;
     for (const { key } of formats) {
-      const t = parsed.active?.[key];
-      if (valid(t, bank, false) && (t.mode ?? t.ids.length) === key)
+      const t = upgrade(parsed.active?.[key], false);
+      if (t && valid(t, bank, false) && (t.mode ?? t.ids.length) === key)
         result.active[key] = t;
     }
     if (Array.isArray(parsed.history))
-      result.history = parsed.history.filter((t: Trip) => valid(t, bank, true));
+      for (const old of parsed.history) {
+        const t = upgrade(old, true);
+        if (t && valid(t, bank, true)) result.history.push(t);
+      }
   } catch {
     /* A missing or unreadable local journal must not block revision. */
+    return result;
   }
+  if (migrated) onMigration?.(result);
   return result;
 }
