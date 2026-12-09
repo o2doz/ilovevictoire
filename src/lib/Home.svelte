@@ -50,10 +50,10 @@
     <span class="eyebrow hero-label">
       <Sparkles size={15} /> TON CARNET DE RÉVISION
     </span>
-    <h1 tabindex="-1">En route,<br /><em>ma Victoire !</em></h1>
+    <h1 tabindex="-1">En route <br /><em>mon coeur</em></h1>
     <p>
-      Un peu de code, beaucoup de douceur. Choisis ta balade et révise le code
-      de la route à ton rythme.
+      <span lang="ln">Mbote</span>, Victoire ! Une petite carte de Kinshasa pour
+      t’accompagner dans tes révisions du code de la route français. On y va à ton rythme.
     </p>
     <a class="primary" href="#balades">
       Choisir ma balade <ArrowRight size={17} />
@@ -66,12 +66,12 @@
         alt=""
       />
       <div class="caption">
-        <span>Sur la route du bonheur</span><Heart size={16} />
+        <span>Au bord du fleuve Congo</span><Heart size={16} />
       </div>
     </div>
     <div class="postmark">
-      <span>CLUB VICTOIRE</span><Heart size={22} fill="currentColor" /><span>
-        BON VOYAGE
+      <span>KINSHASA</span><Heart size={22} fill="currentColor" /><span>
+        R.D. CONGO
       </span>
     </div>
     <Sparkles class="twinkle" size={27} />
