@@ -1,0 +1,414 @@
+[
+  {
+    "id": "5",
+    "text": "Puis-je stationner devant la voiture à droite ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "À droite, c’est une sortie de garage. Je dois en laisser l’accès libre.",
+    "image": "scenes/5.webp"
+  },
+  {
+    "id": "15",
+    "text": "La signalisation m’interdit-elle de tourner à droite en voiture ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Le panonceau réserve cette interdiction aux véhicules de transport de marchandises. Elle ne s’applique pas à ma voiture particulière.",
+    "image": "scenes/15.webp"
+  },
+  {
+    "id": "35",
+    "text": "Pour rejoindre Metz, dois-je obligatoirement prendre l’autoroute ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Le panneau vert indique une direction, pas une obligation de prendre l’autoroute. Un autre itinéraire sera proposé avant l’entrée sur l’autoroute.",
+    "image": "scenes/35.webp"
+  },
+  {
+    "id": "37",
+    "text": "Puis-je encore commencer un dépassement ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Le marquage annonce un rétrécissement de la chaussée : il est trop tard pour entamer le dépassement.",
+    "image": "scenes/37.webp"
+  },
+  {
+    "id": "40",
+    "text": "Avec ma voiture de moins de 3,5 tonnes, puis-je aller tout droit ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation": "L’interdiction concerne les véhicules de plus de 3,5 tonnes. Je peux donc continuer tout droit.",
+    "image": "scenes/40.webp"
+  },
+  {
+    "id": "42",
+    "text": "À quelle distance se situe le passage à niveau ?",
+    "options": {
+      "A": "50 m",
+      "B": "100 m",
+      "C": "150 m"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "La balise porte deux bandes rouges. Chaque bande représente 50 mètres : le passage à niveau se trouve à environ 100 mètres.",
+    "image": "scenes/42.webp"
+  },
+  {
+    "id": "45",
+    "text": "Où l’interdiction de stationner s’applique-t-elle ?",
+    "options": {
+      "A": "Uniquement avant le panneau",
+      "B": "Uniquement après le panneau",
+      "C": "Avant et après le panneau"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation": "Les deux flèches du panonceau indiquent que l’interdiction vaut des deux côtés du panneau, le long de la chaussée.",
+    "image": "scenes/45.webp"
+  },
+  {
+    "id": "59",
+    "text": "Pour tourner à gauche, dois-je rester dans cette voie ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Les flèches au sol prévoient une voie pour tourner à gauche. C’est dans celle-ci que je dois me placer.",
+    "image": "scenes/59.webp"
+  },
+  {
+    "id": "67",
+    "text": "Sous cette pluie, comment adapter ma distance de sécurité ?",
+    "options": {
+      "A": "Je l’augmente",
+      "B": "Je la réduis"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation": "Je suis trop près du poids lourd et la pluie réduit ma visibilité. Je laisse davantage d’espace devant moi.",
+    "image": "scenes/67.webp"
+  },
+  {
+    "id": "72",
+    "text": "Que désigne ce panneau ?",
+    "options": {
+      "A": "Une agglomération",
+      "B": "Un cours d’eau",
+      "C": "Un département",
+      "D": "Un lieu-dit"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation": "Ce panneau à fond bleu signale l’entrée dans un département.",
+    "image": "scenes/72.webp"
+  },
+  {
+    "id": "88",
+    "text": "À bord du véhicule qui circule sur l’anneau, que dois-je faire ici ?",
+    "options": {
+      "A": "Je passe",
+      "B": "Je m’arrête"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation": "Le véhicule à ma droite rencontre un cédez-le-passage à l’entrée du giratoire. Je peux poursuivre en restant attentif.",
+    "image": "scenes/88.webp"
+  },
+  {
+    "id": "93",
+    "text": "Dois-je céder le passage ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation": "Le piéton est engagé sur le passage piéton. Je m’arrête pour le laisser traverser.",
+    "image": "scenes/93.webp"
+  },
+  {
+    "id": "119",
+    "text": "À cette intersection, je peux aller tout droit et aussi…",
+    "options": {
+      "A": "À droite",
+      "B": "À gauche"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation": "Le sens interdit ferme la rue de gauche à la circulation dans mon sens. Je peux aller tout droit ou tourner à droite.",
+    "image": "scenes/119.webp"
+  },
+  {
+    "id": "138",
+    "text": "De quel côté le cycliste qui arrive derrière moi va-t-il passer ?",
+    "options": {
+      "A": "À gauche de mon véhicule",
+      "B": "À droite de mon véhicule",
+      "C": "Je ne peux pas encore le savoir"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation": "Sa trajectoire peut changer rapidement. Avant de repartir, je contrôle mes rétroviseurs et mes angles morts.",
+    "image": "scenes/138.webp"
+  },
+  {
+    "id": "141",
+    "text": "Depuis ma position, puis-je prendre la sortie n° 7 ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Je ne suis pas placé à droite pour sortir. Les lignes de dissuasion m’invitent à rester dans ma voie et à poursuivre.",
+    "image": "scenes/141.webp"
+  },
+  {
+    "id": "145",
+    "text": "Que m’annonce cet ensemble de panneaux ?",
+    "options": {
+      "A": "Plusieurs virages, le premier à droite",
+      "B": "Plusieurs virages, le premier à gauche",
+      "C": "Un danger situé à 10 km",
+      "D": "Un danger qui s’étend sur 10 km"
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "Le premier virage est à gauche. Le panonceau précise la longueur de la zone dangereuse, et non la distance avant le premier virage.",
+    "image": "scenes/145.webp"
+  },
+  {
+    "id": "154",
+    "text": "Ce panneau peut-il mettre fin à une limitation de vitesse ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "A"
+    ],
+    "explanation": "Il met fin aux interdictions précédemment signalées concernant les véhicules en mouvement, y compris à une limitation locale de vitesse.",
+    "image": "scenes/154.webp"
+  },
+  {
+    "id": "192",
+    "text": "À quelle distance se trouve le passage à niveau ?",
+    "options": {
+      "A": "50 m",
+      "B": "100 m",
+      "C": "150 m"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation": "Les trois bandes rouges de la balise annoncent un passage à niveau à environ 150 mètres.",
+    "image": "scenes/192.webp"
+  },
+  {
+    "id": "217",
+    "text": "Si j’emprunte cette voie de péage, comment dois-je payer ?",
+    "options": {
+      "A": "Par carte bancaire",
+      "B": "En espèces",
+      "C": "Avec un badge de télépéage"
+    },
+    "correct": [
+      "C"
+    ],
+    "explanation": "Cette voie est réservée au télépéage : il faut un badge. Elle n’accepte ni carte ni espèces.",
+    "image": "scenes/217.webp"
+  },
+  {
+    "id": "246",
+    "text": "Qu’indique ce panneau ?",
+    "options": {
+      "A": "Une voie verte",
+      "B": "Un itinéraire touristique",
+      "C": "Une route départementale",
+      "D": "Un lieu-dit"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Le fond marron et l’inscription signalent un itinéraire touristique.",
+    "image": "scenes/246.webp"
+  },
+  {
+    "id": "251",
+    "text": "Ce tunnel est court. Puis-je y circuler sans allumer mes feux ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Même dans un tunnel court, j’allume mes feux de croisement pour voir et être vu.",
+    "image": "scenes/251.webp"
+  },
+  {
+    "id": "295",
+    "text": "Dans cette situation, quelle conduite adopter ?",
+    "options": {
+      "A": "Je passe",
+      "B": "Je m’arrête"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Les piétons s’apprêtent à traverser. Je m’arrête pour leur céder le passage.",
+    "image": "scenes/295.webp"
+  },
+  {
+    "id": "308",
+    "text": "Je veux me rabattre. Que dois-je faire ?",
+    "options": {
+      "A": "Je me rabats immédiatement",
+      "B": "J’attends avant de me rabattre"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Un véhicule occupe la voie que je souhaite rejoindre. Je patiente et contrôle rétroviseurs et angle mort avant de changer de voie.",
+    "image": "scenes/308.webp"
+  },
+  {
+    "id": "337",
+    "text": "La voiture devant moi allume ses feux de détresse. Dois-je la dépasser maintenant ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Elle peut signaler une panne ou un obstacle. Un autre véhicule arrive en face : je ne dépasse pas.",
+    "image": "scenes/337.webp"
+  },
+  {
+    "id": "345",
+    "text": "Comment aborder cette intersection ?",
+    "options": {
+      "A": "Je passe",
+      "B": "Je m’arrête",
+      "C": "Je klaxonne",
+      "D": "Je ralentis"
+    },
+    "correct": [
+      "A",
+      "D"
+    ],
+    "explanation": "Le véhicule à droite doit me céder le passage, mais il s’apprête à s’engager. Je ralentis et ne passe qu’avec prudence.",
+    "image": "scenes/345.webp"
+  },
+  {
+    "id": "351",
+    "text": "Parmi ces vitesses, lesquelles respectent la limitation après le panneau ?",
+    "options": {
+      "A": "50 km/h",
+      "B": "60 km/h",
+      "C": "80 km/h",
+      "D": "90 km/h"
+    },
+    "correct": [
+      "A",
+      "B"
+    ],
+    "explanation": "Le panneau fixe la vitesse maximale à 70 km/h. Parmi les choix proposés, 50 et 60 km/h restent sous cette limite.",
+    "image": "scenes/351.webp"
+  },
+  {
+    "id": "360",
+    "text": "Dans ce tunnel, avec quels feux dois-je rouler ?",
+    "options": {
+      "A": "Les feux de route",
+      "B": "Les feux de croisement",
+      "C": "Les feux de position seuls"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Les feux de croisement me permettent de voir et d’être vu sans éblouir les autres usagers.",
+    "image": "scenes/360.webp"
+  },
+  {
+    "id": "403",
+    "text": "Que m’indique la signalisation ici ?",
+    "options": {
+      "A": "J’approche d’un péage",
+      "B": "J’entre sur une autoroute",
+      "C": "J’approche d’un passage à niveau",
+      "D": "Je circule sur une chaussée à sens unique"
+    },
+    "correct": [
+      "B",
+      "D"
+    ],
+    "explanation": "Le panneau annonce l’entrée sur autoroute. La ligne continue en bordure gauche délimite ici une chaussée à sens unique.",
+    "image": "scenes/403.webp"
+  },
+  {
+    "id": "526",
+    "text": "Puis-je quitter ma place de stationnement maintenant ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "Un véhicule circule déjà sur la chaussée. Je le laisse passer avant de sortir de ma place.",
+    "image": "scenes/526.webp"
+  },
+  {
+    "id": "566",
+    "text": "Ce poids lourd roule lentement. Puis-je le dépasser ici ?",
+    "options": {
+      "A": "Oui",
+      "B": "Non"
+    },
+    "correct": [
+      "B"
+    ],
+    "explanation": "La ligne continue m’interdit de me déporter de l’autre côté pour dépasser ce poids lourd.",
+    "image": "scenes/566.webp"
+  }
+]
