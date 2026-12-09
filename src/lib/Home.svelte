@@ -50,7 +50,7 @@
     </span>
     <h1 tabindex="-1">En route <br /><em>mon coeur</em></h1>
     <p>
-      <span lang="ln">Mbote</span>, Victoire ! Une petite carte de Kinshasa pour
+      <span lang="ln">Mbote</span>, Victoire ! (fdjkjfkjfskjdhf jtaim) Une petite carte de Kinshasa pour
       t’accompagner dans tes révisions du code de la route français. On y va à ton rythme.
     </p>
     <a class="primary" href="#balades">
